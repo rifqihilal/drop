@@ -195,6 +195,11 @@ h1 {
 .btn.ghost { border: 1px solid #2a2e36; }
 .btn.ghost:hover { background: #12151b; }
 .meta { font-size: 13px; color: var(--dim); }
+.live { display: inline-flex; align-items: center; gap: 6px; color: var(--text, #fff); font-weight: 600; font-variant-numeric: tabular-nums; }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgb(60 207 110 / .55); animation: beat 2s ease-out infinite; }
+.live.bump b { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); display: inline-block; }
+@keyframes beat { 70%, 100% { box-shadow: 0 0 0 6px rgb(60 207 110 / 0); } }
+@media (prefers-reduced-motion: reduce) { .live i, .live.bump b { animation: none; } }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 64px auto 0; max-width: 680px; }
 .chips button {
   all: unset;
@@ -1050,37 +1055,83 @@ const savedLang = (() => { try { return localStorage.getItem('drop-lang'); } cat
 })();
 
 // Keep the download buttons on the newest release without editing this page,
-// and count the installer's downloads over every release. The installer's
-// name carries its version, so /releases/latest/download can't.
+// and count the installer's downloads over every release, live: the count is
+// fetched again every two minutes while the page is in view, and climbs to
+// its new value. The installer's name carries its version, so
+// /releases/latest/download can't.
 let release = null;
+let shown = 0;
+let climb = 0;
 function writeRelease() {
   const locale = tr('id-ID', 'en-US');
   const r = release || { version: '0.3.2', mb: 2.7, total: 0 };
+  const meta = document.querySelector('[data-meta]');
   const parts = [tr(`Versi ${r.version}`, `Version ${r.version}`), `${r.mb.toLocaleString(locale, { maximumFractionDigits: 1 })} MB`, tr('Windows 10 dan 11', 'Windows 10 and 11')];
-  // A small count reads as a quiet page; show it only once it says something.
-  parts.push(r.total >= 500 ? tr(`diunduh ${r.total.toLocaleString(locale)} kali`, `${r.total.toLocaleString(locale)} downloads`) : tr('Gratis', 'Free'));
-  document.querySelector('[data-meta]').textContent = parts.join(' \u00b7 ');
+  meta.textContent = parts.join(' · ') + ' · ';
+  if (!release) { meta.append(tr('Gratis', 'Free')); return; }
+  const live = document.createElement('span');
+  live.className = 'live';
+  live.title = tr('Jumlah unduhan installer, diperbarui langsung', 'Installer downloads, updated live');
+  const count = document.createElement('b');
+  count.textContent = shown.toLocaleString(locale);
+  live.append(document.createElement('i'), count, ' ' + tr('unduhan', 'downloads'));
+  meta.append(live);
 }
 document.addEventListener('drop:lang', writeRelease);
 
-fetch('https://api.github.com/repos/rifqihilal/drop/releases?per_page=100')
-  .then(response => response.ok ? response.json() : null)
-  .then(releases => {
-    if (!Array.isArray(releases)) return;
-    const published = releases.filter(release => !release.draft && !release.prerelease);
-    const installer = release => release.assets.filter(item => item.name.endsWith('.exe'));
-    const latest = published[0];
-    const asset = latest && installer(latest)[0];
-    if (!asset) return;
-    document.querySelectorAll('[data-download]').forEach(link => { link.href = asset.browser_download_url; });
-    release = {
-      version: latest.tag_name.replace(/^v/, ''),
-      mb: asset.size / 1048576,
-      total: published.flatMap(installer).reduce((sum, item) => sum + item.download_count, 0),
-    };
-    writeRelease();
-  })
-  .catch(() => {});
+// Counts up from the number on screen to the new total. Timers rather than
+// animation frames, so a tab opened in the background still lands on it.
+function climbTo(total) {
+  const from = shown;
+  if (total === from) return;
+  clearTimeout(climb);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = performance.now();
+  const span = from === 0 ? 1200 : 600;
+  const step = now => {
+    const t = still ? 1 : Math.min(1, (now - start) / span);
+    shown = Math.round(from + (total - from) * (1 - Math.pow(1 - t, 3)));
+    const b = document.querySelector('.live b');
+    if (b) b.textContent = shown.toLocaleString(tr('id-ID', 'en-US'));
+    if (t < 1) { climb = setTimeout(() => step(performance.now()), 16); return; }
+    const live = document.querySelector('.live');
+    if (live && from > 0) { live.classList.remove('bump'); void live.offsetWidth; live.classList.add('bump'); }
+  };
+  step(start);
+}
+
+function loadReleases() {
+  return fetch('https://api.github.com/repos/rifqihilal/drop/releases?per_page=100', { cache: 'no-store' })
+    .then(response => response.ok ? response.json() : null)
+    .then(releases => {
+      if (!Array.isArray(releases)) return;
+      const published = releases.filter(release => !release.draft && !release.prerelease);
+      const installer = release => release.assets.filter(item => item.name.endsWith('.exe'));
+      const latest = published[0];
+      const asset = latest && installer(latest)[0];
+      if (!asset) return;
+      document.querySelectorAll('[data-download]').forEach(link => { link.href = asset.browser_download_url; });
+      const first = !release;
+      release = {
+        version: latest.tag_name.replace(/^v/, ''),
+        mb: asset.size / 1048576,
+        total: published.flatMap(installer).reduce((sum, item) => sum + item.download_count, 0),
+      };
+      if (first) writeRelease();
+      climbTo(release.total);
+    })
+    .catch(() => {});
+}
+// GitHub allows 60 unsigned requests an hour per visitor; two minutes uses 30.
+let poll = 0;
+const watchReleases = () => {
+  clearInterval(poll);
+  if (document.hidden) return;
+  loadReleases();
+  poll = setInterval(loadReleases, 120000);
+};
+document.addEventListener('visibilitychange', watchReleases);
+watchReleases();
 
 // The bento tiles start scattered and settle into place one by one as the page scrolls.
 (() => {
