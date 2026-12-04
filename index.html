@@ -199,7 +199,7 @@ h1 {
 .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgb(60 207 110 / .55); animation: beat 2s ease-out infinite; }
 .live.bump b { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); display: inline-block; }
 @keyframes beat { 70%, 100% { box-shadow: 0 0 0 6px rgb(60 207 110 / 0); } }
-@media (prefers-reduced-motion: reduce) { .live i, .live.bump b { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .live i, .live.bump b, .buddy .pupil, .final.seen .buddy .whole { animation: none; } }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 64px auto 0; max-width: 680px; }
 .chips button {
   all: unset;
@@ -441,6 +441,19 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
 .final::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 120%; background: radial-gradient(closest-side, #3a4fd855, #e8774f22 55%, transparent); z-index: -1; }
 .final .ears { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 140px; height: 28px; background: #000; border-radius: 0 0 14px 14px; display: flex; justify-content: center; align-items: center; gap: 16px; }
 .final .ears .eye { width: 18px; height: 7px; border-width: 2.5px; }
+.final { padding-top: 64px; }
+.buddy { display: block; width: 92px; height: 110px; margin: 0 auto 26px; overflow: visible; filter: drop-shadow(0 10px 28px #5aaef055); }
+.buddy .body { fill: #f2f4f7; }
+.buddy .eyes { transition: translate .25s var(--ease); }
+.buddy .pupil { fill: #0c0d1a; transform-box: fill-box; transform-origin: 50% 100%; animation: wink 5.5s infinite; transition: scale .2s var(--ease); }
+.buddy .lid { transform-origin: 50% 100%; transform-box: fill-box; }
+.buddy .whole { transform-origin: 50% 100%; transform-box: fill-box; }
+.final.seen .buddy .whole { animation: fall .9s cubic-bezier(.3, 0, .2, 1) .25s both; }
+.buddy.happy .whole { animation: hop .5s var(--ease); }
+.buddy.happy .pupil { scale: 1 .3; animation: none; }
+@keyframes wink { 0%, 46%, 52%, 100% { scale: 1 1; } 49% { scale: 1 .1; } }
+@keyframes fall { 0% { translate: 0 -150px; scale: .5 .7; } 55% { translate: 0 0; scale: 1 1.06; } 70% { scale: 1.12 .86; } 85% { scale: .97 1.03; } 100% { scale: 1 1; } }
+@keyframes hop { 40% { translate: 0 -10px; scale: .96 1.05; } 75% { translate: 0 0; scale: 1.06 .94; } }
 
 /* Footer: the name, huge and faint, sinking into a violet glow */
 .foot {
@@ -525,7 +538,8 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
   .cal { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
   .stat { padding: 20px 16px; }
-  .final { margin-top: 96px; padding: 72px 18px 80px; }
+  .final { margin-top: 96px; padding: 56px 18px 80px; }
+  .buddy { width: 78px; height: 94px; margin-bottom: 22px; }
   .foot .wrap { flex-direction: column; align-items: flex-start; }
   .foot { margin-top: 100px; padding-top: 64px; }
 }
@@ -860,6 +874,12 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
       </div>
       <div class="final rise">
         <div class="ears"><span class="eye"></span><span class="eye"></span></div>
+        <svg class="buddy" viewBox="0 0 100 120" aria-hidden="true">
+          <g class="whole">
+            <path class="body" d="M50 3C50 3 90 50 90 78a40 40 0 0 1-80 0C10 50 50 3 50 3Z"/>
+            <g class="eyes"><rect class="pupil" x="33" y="64" width="10" height="24" rx="5"/><rect class="pupil" x="57" y="64" width="10" height="24" rx="5"/></g>
+          </g>
+        </svg>
         <h2 data-en="Give your Windows a notch.">Beri Windows-mu notch.</h2>
         <p class="sub" style="margin:0 auto" data-en="Free, no account, no ads.">Gratis, tanpa akun, tanpa iklan.</p>
         <div class="btns" style="margin-bottom:0">
@@ -1132,6 +1152,43 @@ const watchReleases = () => {
 };
 document.addEventListener('visibilitychange', watchReleases);
 watchReleases();
+
+// The drop in the last card watches the pointer, and hops when it nears the
+// download button. On touch screens it looks along with the scroll.
+(() => {
+  const buddy = document.querySelector('.buddy');
+  if (!buddy || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const eyes = buddy.querySelector('.eyes');
+  const button = buddy.closest('.final').querySelector('.btn.main');
+  const look = (x, y) => {
+    const box = buddy.getBoundingClientRect();
+    const dx = x - (box.left + box.width / 2);
+    const dy = y - (box.top + box.height * .65);
+    const far = Math.hypot(dx, dy) || 1;
+    const reach = Math.min(1, far / 260);
+    eyes.style.translate = `${(dx / far) * 9 * reach}px ${(dy / far) * 7 * reach}px`;
+  };
+  let near = false;
+  const happy = on => {
+    if (on === near) return;
+    near = on;
+    buddy.classList.toggle('happy', on);
+  };
+  if (matchMedia('(hover: hover)').matches) {
+    addEventListener('pointermove', e => {
+      look(e.clientX, e.clientY);
+      const b = button.getBoundingClientRect();
+      happy(e.clientX > b.left - 30 && e.clientX < b.right + 30 && e.clientY > b.top - 30 && e.clientY < b.bottom + 30);
+    }, { passive: true });
+  } else {
+    addEventListener('scroll', () => {
+      const box = buddy.getBoundingClientRect();
+      look(box.left + box.width / 2, innerHeight / 2);
+    }, { passive: true });
+    button.addEventListener('touchstart', () => happy(true), { passive: true });
+    button.addEventListener('touchend', () => setTimeout(() => happy(false), 600), { passive: true });
+  }
+})();
 
 // The bento tiles start scattered and settle into place one by one as the page scrolls.
 (() => {
