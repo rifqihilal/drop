@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan privasi - Drop</title>
+<meta name="description" content="Data apa yang dipakai Drop, di mana disimpan, dan kapan Drop terhubung ke internet.">
+<meta name="theme-color" content="#0b0c1a">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("assets/fonts/PlusJakartaSans.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0c1a;
+  --tile: #131530;
+  --line: #262a52;
+  --text: #f2f4f7;
+  --muted: #a9b0c2;
+  --dim: #8a91a8;
+  --blue: #5aaef0;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-underline-offset: 3px; }
+code { font: 700 14px "Plus Jakarta Sans", sans-serif; background: #1a1e27; padding: 2px 7px; border-radius: 6px; overflow-wrap: anywhere; }
+
+.bar { display: flex; align-items: center; gap: 24px; padding: 14px 28px; font-size: 14px; font-weight: 600; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 16px; }
+.brand img { width: 26px; height: 26px; border-radius: 7px; }
+.sp { flex: 1; }
+.lang { display: flex; padding: 3px; border-radius: 99px; border: 1px solid #2a2e48; background: #0f1124b3; }
+.lang button { all: unset; cursor: pointer; padding: 4px 10px; border-radius: 99px; font: 700 12px "Plus Jakarta Sans", sans-serif; color: var(--muted); transition: background .2s, color .2s; }
+.lang button[aria-pressed="true"] { background: var(--text); color: #0b0c1a; }
+.lang button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+main { width: min(760px, 100%); margin: 0 auto; padding: 56px 24px 96px; }
+h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; letter-spacing: -.02em; }
+.date { margin: 0 0 40px; color: var(--dim); font-size: 15px; }
+.lead { margin: 0 0 40px; padding: 22px 24px; border-radius: 18px; background: var(--tile); border: 1px solid var(--line); font-size: 18px; }
+h2 { margin: 48px 0 12px; font-size: 1.3rem; letter-spacing: -.01em; }
+p { margin: 0 0 14px; color: #d9dce6; }
+ul { margin: 0 0 14px; padding-left: 22px; color: #d9dce6; }
+li { margin-bottom: 8px; }
+li b { color: var(--text); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 700; }
+td:first-child { white-space: nowrap; }
+footer { border-top: 1px solid var(--line); padding: 28px 24px 40px; text-align: center; color: var(--dim); font-size: 14px; }
+footer a { color: var(--muted); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 640px) {
+  .bar { padding: 12px 18px; gap: 14px; }
+  main { padding-top: 32px; }
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }
+  tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 2px 0; }
+  td:first-child { font-weight: 700; color: var(--text); }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="./"><img src="assets/icon.png" alt="">Drop</a>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main>
+
+<article lang="id" data-for="id">
+  <h1>Kebijakan privasi</h1>
+  <p class="date">Berlaku sejak 18 Desember 2026</p>
+
+  <p class="lead">Drop tidak punya akun, server, iklan, ataupun pelacak. Semua yang Drop simpan tinggal di PC kamu. Drop hanya terhubung ke internet untuk cuaca, lirik, pencarian lokasi, kalender yang kamu tambahkan, dan cek pembaruan yang kamu tekan sendiri.</p>
+
+  <p>Kebijakan ini berlaku untuk Drop, aplikasi notch untuk Windows buatan Hilal, baik yang dipasang dari Microsoft Store maupun dari installer di GitHub.</p>
+
+  <h2>Yang tidak Drop lakukan</h2>
+  <ul>
+    <li>Tidak mengumpulkan data pribadi dan tidak mengirimkannya ke Hilal atau pihak lain.</li>
+    <li>Tidak ada analitik, telemetri, laporan crash otomatis, iklan, atau pelacak.</li>
+    <li>Tidak menjual, menyewakan, atau membagikan data apa pun.</li>
+  </ul>
+
+  <h2>Yang Drop simpan di PC kamu</h2>
+  <p>Semuanya di folder <code>%APPDATA%\Drop</code>, dan bisa kamu baca, ubah, atau hapus kapan saja:</p>
+  <ul>
+    <li><b>Pengaturan</b> (<code>drop.ini</code>): pilihanmu di Settings, termasuk lokasi untuk jadwal sholat dan alamat kalender yang kamu tambahkan.</li>
+    <li><b>Tugas, rak, dan palet warna</b>: daftar tugas, jalur berkas yang kamu taruh di rak (bukan salinannya), dan warna yang kamu ambil dari layar.</li>
+    <li><b>Klip</b>: teks dan gambar yang kamu salin, disimpan sebagai berkas agar bisa ditaruh di rak. Klip dihapus saat sesi berakhir. Isi yang ditandai pribadi oleh pengelola kata sandi tidak disimpan.</li>
+    <li><b>Screen Time</b>: nama dan lokasi aplikasi yang sedang dipakai, beserta lama pemakaiannya, untuk tujuh hari terakhir. Hari yang lebih lama dihapus.</li>
+    <li><b>Lirik</b>: lirik lagu yang sudah diambil, disimpan agar tidak diminta ulang.</li>
+  </ul>
+  <p>Saat kamu mencopot Drop, installer GitHub menawarkan untuk menghapus folder ini. Versi Microsoft Store meninggalkannya, jadi hapus sendiri bila tidak diperlukan lagi.</p>
+
+  <h2>Yang Drop baca tanpa menyimpan atau mengirim</h2>
+  <p>Agar notch bisa menampilkan sesuatu, Drop membaca beberapa hal dari Windows. Semuanya diolah di PC kamu saja:</p>
+  <ul>
+    <li><b>Notifikasi aplikasi lain</b>, misalnya WhatsApp, dari pusat notifikasi Windows. Balasan yang kamu ketik di notch diserahkan ke aplikasi pengirimnya, yang lalu mengirimkannya seperti biasa.</li>
+    <li><b>Musik yang sedang diputar</b>: judul, artis, dan sampul dari kontrol media Windows.</li>
+    <li><b>Kamera dan mikrofon</b>: hanya apakah sedang dipakai, untuk menampilkan tanda di notch. Drop tidak pernah membuka kamera atau merekam suara.</li>
+    <li><b>Tombol volume dan Caps Lock</b>: Drop mendengarkan tombol-tombol ini saja, untuk menggantikan tampilan bawaan Windows. Tombol lain tidak dicatat. Saat kamu memakai pengambil warna, mouse dan keyboard didengarkan sampai warnanya dipilih.</li>
+    <li><b>Folder Screenshots dan Downloads</b>: agar tangkapan layar dan unduhan baru bisa muncul di notch.</li>
+    <li><b>Baterai, Wi-Fi, Bluetooth, volume, dan aplikasi layar penuh</b>: untuk pemberitahuan di notch.</li>
+    <li><b>Progres AI agent</b>: bila kamu menghubungkan agent seperti Claude Code di Settings, Drop menambahkan hook ke berkas pengaturan agent itu, dan agent mengirim progresnya ke Drop di PC kamu. Berkas asli disimpan di sebelahnya sebagai cadangan <code>.before-drop</code>.</li>
+  </ul>
+
+  <h2>Kapan Drop terhubung ke internet</h2>
+  <table>
+    <thead><tr><th>Untuk</th><th>Layanan</th><th>Yang dikirim</th></tr></thead>
+    <tbody>
+      <tr><td>Cuaca</td><td><a href="https://open-meteo.com/en/terms">Open-Meteo</a></td><td>Koordinat lokasi yang kamu atur</td></tr>
+      <tr><td>Pencarian lokasi</td><td><a href="https://open-meteo.com/en/terms">Open-Meteo</a></td><td>Nama tempat yang kamu ketik di Settings</td></tr>
+      <tr><td>Lirik</td><td><a href="https://lrclib.net">LRCLIB</a></td><td>Judul, artis, dan durasi lagu yang diputar</td></tr>
+      <tr><td>Kalender</td><td>Alamat iCal yang kamu tambahkan</td><td>Permintaan biasa ke alamat itu</td></tr>
+      <tr><td>Cek pembaruan</td><td>GitHub</td><td>Permintaan biasa, hanya saat kamu menekan tombolnya. Tidak ada di versi Microsoft Store.</td></tr>
+    </tbody>
+  </table>
+  <p>Setiap layanan ini menerima alamat IP kamu seperti permintaan internet lainnya, dan tunduk pada kebijakannya sendiri. Fitur yang kamu matikan tidak menghubungi layanannya.</p>
+
+  <h2>Anak-anak</h2>
+  <p>Drop tidak ditujukan untuk mengumpulkan data dari siapa pun, termasuk anak-anak, dan memang tidak mengumpulkannya.</p>
+
+  <h2>Perubahan</h2>
+  <p>Bila kebijakan ini berubah, versi barunya dipasang di halaman ini dengan tanggal berlaku yang baru.</p>
+
+  <h2>Kontak</h2>
+  <p>Pertanyaan tentang privasi bisa diajukan lewat <a href="https://github.com/rifqihilal/drop/issues">GitHub Issues</a>.</p>
+</article>
+
+<article lang="en" data-for="en" hidden>
+  <h1>Privacy policy</h1>
+  <p class="date">Effective 18 December 2026</p>
+
+  <p class="lead">Drop has no accounts, servers, ads or trackers. Everything Drop keeps stays on your PC. Drop only goes online for the weather, lyrics, place search, calendars you add, and an update check you start yourself.</p>
+
+  <p>This policy covers Drop, the notch app for Windows made by Hilal, whether installed from the Microsoft Store or from the installer on GitHub.</p>
+
+  <h2>What Drop does not do</h2>
+  <ul>
+    <li>It does not collect personal data, and does not send any to Hilal or anyone else.</li>
+    <li>There are no analytics, telemetry, automatic crash reports, ads or trackers.</li>
+    <li>It does not sell, rent or share any data.</li>
+  </ul>
+
+  <h2>What Drop keeps on your PC</h2>
+  <p>All of it is in the <code>%APPDATA%\Drop</code> folder, where you can read, change or delete it at any time:</p>
+  <ul>
+    <li><b>Settings</b> (<code>drop.ini</code>): your choices in Settings, including the location for prayer times and the calendar addresses you add.</li>
+    <li><b>Tasks, shelf and colour palette</b>: your task list, the paths of files you put on the shelf (not copies of them), and the colours you pick from the screen.</li>
+    <li><b>Clips</b>: text and pictures you copy, saved as files so they can go on the shelf. Clips are deleted when the session ends. Content that password managers mark as private is not saved.</li>
+    <li><b>Screen Time</b>: the name and location of the app in use and how long it was used, for the last seven days. Older days are deleted.</li>
+    <li><b>Lyrics</b>: song lyrics already fetched, kept so they are not asked for again.</li>
+  </ul>
+  <p>When you uninstall Drop, the GitHub installer offers to delete this folder. The Microsoft Store version leaves it, so delete it yourself if you no longer need it.</p>
+
+  <h2>What Drop reads without keeping or sending it</h2>
+  <p>To show things in the notch, Drop reads a few things from Windows. All of it is handled on your PC only:</p>
+  <ul>
+    <li><b>Other apps' notifications</b>, such as WhatsApp, from the Windows notification center. A reply you type in the notch is handed to the app that sent the notification, which then sends it as usual.</li>
+    <li><b>What is playing</b>: the title, artist and cover from Windows' media controls.</li>
+    <li><b>Camera and microphone</b>: only whether they are in use, to show a sign in the notch. Drop never opens the camera or records sound.</li>
+    <li><b>Volume keys and Caps Lock</b>: Drop listens to these keys only, to replace Windows' own display for them. Other keys are not recorded. While you use the colour picker, the mouse and keyboard are listened to until a colour is picked.</li>
+    <li><b>The Screenshots and Downloads folders</b>: so new screenshots and downloads can show in the notch.</li>
+    <li><b>Battery, Wi-Fi, Bluetooth, volume and full-screen apps</b>: for notices in the notch.</li>
+    <li><b>AI agent progress</b>: when you connect an agent such as Claude Code in Settings, Drop adds hooks to that agent's settings file, and the agent sends its progress to Drop on your PC. The original file is kept beside it as a <code>.before-drop</code> backup.</li>
+  </ul>
+
+  <h2>When Drop goes online</h2>
+  <table>
+    <thead><tr><th>For</th><th>Service</th><th>What is sent</th></tr></thead>
+    <tbody>
+      <tr><td>Weather</td><td><a href="https://open-meteo.com/en/terms">Open-Meteo</a></td><td>The coordinates of the location you set</td></tr>
+      <tr><td>Place search</td><td><a href="https://open-meteo.com/en/terms">Open-Meteo</a></td><td>The place name you type in Settings</td></tr>
+      <tr><td>Lyrics</td><td><a href="https://lrclib.net">LRCLIB</a></td><td>The title, artist and length of the song playing</td></tr>
+      <tr><td>Calendar</td><td>The iCal address you add</td><td>An ordinary request to that address</td></tr>
+      <tr><td>Update check</td><td>GitHub</td><td>An ordinary request, only when you press the button. Not in the Microsoft Store version.</td></tr>
+    </tbody>
+  </table>
+  <p>Each of these services receives your IP address, as with any internet request, and is covered by its own policy. Features you turn off do not contact their service.</p>
+
+  <h2>Children</h2>
+  <p>Drop is not meant to collect data from anyone, children included, and it does not.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version is posted on this page with a new effective date.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy can be raised through <a href="https://github.com/rifqihilal/drop/issues">GitHub Issues</a>.</p>
+</article>
+
+</main>
+
+<footer>
+  <a href="./" data-back>Kembali ke Drop</a>
+</footer>
+
+<script>
+// Indonesian or English: the visitor's choice on the main page if saved,
+// else the browser's language.
+const TEXT = {
+  title: ['Kebijakan privasi - Drop', 'Privacy policy - Drop'],
+  description: ['Data apa yang dipakai Drop, di mana disimpan, dan kapan Drop terhubung ke internet.',
+    'What data Drop uses, where it is kept, and when Drop goes online.'],
+  back: ['Kembali ke Drop', 'Back to Drop'],
+};
+function setLang(en, save) {
+  const pick = ([id, english]) => (en ? english : id);
+  document.documentElement.lang = en ? 'en' : 'id';
+  document.title = pick(TEXT.title);
+  document.querySelector('meta[name="description"]').content = pick(TEXT.description);
+  document.querySelector('[data-back]').textContent = pick(TEXT.back);
+  document.querySelectorAll('article').forEach(a => { a.hidden = (a.dataset.for === 'en') !== en; });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.lang === 'en') === en));
+  if (save) {
+    try { localStorage.setItem('drop-lang', en ? 'en' : 'id'); } catch {}
+  }
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang === 'en', true)));
+const saved = (() => { try { return localStorage.getItem('drop-lang'); } catch { return null; } })();
+const asked = new URLSearchParams(location.search).get('lang');
+setLang(asked ? asked === 'en' : saved ? saved === 'en' : !/^id\b/i.test(navigator.language || 'id'), false);
+</script>
+</body>
+</html>
