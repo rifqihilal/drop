@@ -8,9 +8,9 @@ Notch ringan di tepi atas layar Windows: progres AI agent, balas WhatsApp, musik
 jadwal sholat, kalender, tugas, dan notifikasi. Native Rust di atas Win32, tanpa
 webview, memakai sekitar 20–25 MB memori.
 
-**[Microsoft Store](https://apps.microsoft.com/detail/9PP4GNND8BX3)** · **[Unduh Drop 0.4.0](https://github.com/rifqihilal/drop/releases/download/v0.4.0/Drop-0.4.0.0-Setup.exe)** (2,7 MB) · [Halaman Drop](https://rifqihilal.github.io/drop/) · [Semua rilis](https://github.com/rifqihilal/drop/releases)
+**[Microsoft Store](https://apps.microsoft.com/detail/9PP4GNND8BX3)** · **[Unduh Drop 0.4.0](https://github.com/rifqihilal/drop/releases/download/v0.4.0/Drop-0.4.0.0-Setup.exe)** (2,7 MB) · [Halaman Drop](https://dropnotch.site/) · [Semua rilis](https://github.com/rifqihilal/drop/releases)
 
-[![Drop: notch ringan untuk Windows](assets/og.jpg)](https://rifqihilal.github.io/drop/)
+[![Drop: notch ringan untuk Windows](assets/og.jpg)](https://dropnotch.site/)
 
 ## Baru di 0.4.0
 
