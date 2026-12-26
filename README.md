@@ -1,5 +1,6 @@
 # Drop
 
+[![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Drop_Notch-0078D4)](https://apps.microsoft.com/detail/9PP4GNND8BX3)
 [![Download](https://img.shields.io/github/downloads/rifqihilal/drop/total?label=download&color=2ea043)](https://github.com/rifqihilal/drop/releases)
 [![Rilis terbaru](https://img.shields.io/github/v/release/rifqihilal/drop?label=rilis)](https://github.com/rifqihilal/drop/releases/latest)
 
@@ -7,9 +8,20 @@ Notch ringan di tepi atas layar Windows: progres AI agent, balas WhatsApp, musik
 jadwal sholat, kalender, tugas, dan notifikasi. Native Rust di atas Win32, tanpa
 webview, memakai sekitar 20–25 MB memori.
 
-**[Unduh Drop 0.3.3](https://github.com/rifqihilal/drop/releases/download/v0.3.3/Drop-0.3.3.0-Setup.exe)** (2,7 MB) · [Halaman Drop](https://rifqihilal.github.io/drop/) · [Semua rilis](https://github.com/rifqihilal/drop/releases)
+**[Microsoft Store](https://apps.microsoft.com/detail/9PP4GNND8BX3)** · **[Unduh Drop 0.4.0](https://github.com/rifqihilal/drop/releases/download/v0.4.0/Drop-0.4.0.0-Setup.exe)** (2,7 MB) · [Halaman Drop](https://rifqihilal.github.io/drop/) · [Semua rilis](https://github.com/rifqihilal/drop/releases)
 
 [![Drop: notch ringan untuk Windows](assets/og.jpg)](https://rifqihilal.github.io/drop/)
+
+## Baru di 0.4.0
+
+- **Kirim dan terima lewat HP (kode QR):** pindai kode QR di kartu Shelf untuk
+  bertukar berkas dan teks lewat jaringan lokal tanpa aplikasi di HP.
+- **Tampilan baru Shelf:** satu baris ikon besar dengan nama dan ukuran berkas,
+  halaman Shelf sendiri di Settings, dan konfirmasi sebelum mengosongkan.
+- **Microsoft Store:** Drop Notch kini tersedia di
+  [Microsoft Store](https://apps.microsoft.com/detail/9PP4GNND8BX3) dengan tanda
+  tangan Microsoft. Catatan lengkap ada di
+  [rilis 0.4.0](https://github.com/rifqihilal/drop/releases/tag/v0.4.0).
 
 ## Baru di 0.3.3
 
@@ -66,14 +78,17 @@ Catatan lengkap ada di [rilis 0.3.0](https://github.com/rifqihilal/drop/releases
 
 ## Pasang
 
-1. Unduh `Drop-0.3.3.0-Setup.exe` dari [rilis terbaru](https://github.com/rifqihilal/drop/releases/latest).
-2. Jalankan. Versi lama langsung ditimpa; pengaturan, tugas, dan Screen Time
-   tetap tersimpan.
-3. Installer belum ditandatangani, jadi Windows SmartScreen bisa memberi
-   peringatan. Pilih **More info**, lalu **Run anyway**.
+- **Microsoft Store (disarankan, bertanda tangan):** pasang
+  [Drop Notch di Microsoft Store](https://apps.microsoft.com/detail/9PP4GNND8BX3).
+- **Installer GitHub:**
+  1. Unduh `Drop-0.4.0.0-Setup.exe` dari [rilis terbaru](https://github.com/rifqihilal/drop/releases/latest).
+  2. Jalankan. Versi lama langsung ditimpa; pengaturan, tugas, dan Screen Time
+     tetap tersimpan.
+  3. Installer GitHub belum ditandatangani, jadi Windows SmartScreen bisa memberi
+     peringatan. Pilih **More info**, lalu **Run anyway**.
 
-Untuk Windows 10 dan 11. SHA-256 installer 0.3.3:
-`ab8580ae54d4a5ec8834018597565cb5dea99d9dadd20dcdb74fbc367ab8f4c6`
+Untuk Windows 10 dan 11. SHA-256 installer 0.4.0:
+`e4af53b5f3bf14e91d4435bd4666ab9dd91dfe8c48e2b2b8ad68dbaba3b2c7e3`
 
 ## Lisensi
 
@@ -89,6 +104,10 @@ Drop is a light notch for the top of the Windows screen: AI agent progress,
 WhatsApp replies, music, prayer times, calendar, tasks and notifications. Native
 Rust on Win32 with no webview, using about 20–25 MB of memory. The interface is
 in Indonesian or English.
+
+New in 0.4.0: trade shelf files and text with your phone by scanning a QR code
+over your local network, redesigned Shelf with large icons and its own Settings
+page, confirmation before clearing the Shelf, and Microsoft Store availability.
 
 New in 0.3.3: connect Antigravity from Settings → AI agent, and the task dashes
 on Home's "Up next" tile stay inside the tile.
@@ -107,6 +126,8 @@ Home, a per-app volume Mixer, Droplate (`Alt+C` colour picker), a Teleprompter
 under the camera (`Alt+P`), break reminders, a new Pomodoro, a day's agenda on
 the calendar, glass themes and a download strip.
 
-**[Download Drop 0.3.3](https://github.com/rifqihilal/drop/releases/download/v0.3.3/Drop-0.3.3.0-Setup.exe)**
-(2.7 MB, Windows 10 and 11). The installer is unsigned, so SmartScreen may warn:
-choose **More info**, then **Run anyway**. Freeware by Hilal, see [LICENSE](LICENSE).
+**[Microsoft Store](https://apps.microsoft.com/detail/9PP4GNND8BX3)** (signed,
+recommended) · **[Download Drop 0.4.0](https://github.com/rifqihilal/drop/releases/download/v0.4.0/Drop-0.4.0.0-Setup.exe)**
+(2.7 MB, Windows 10 and 11). The GitHub installer is unsigned, so SmartScreen
+may warn: choose **More info**, then **Run anyway**. Freeware by Hilal, see
+[LICENSE](LICENSE).

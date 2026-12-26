@@ -187,13 +187,19 @@ h1 {
   padding-bottom: .06em;
 }
 .lead { max-width: 580px; margin: 0 auto; color: var(--muted); font-size: 18px; line-height: 1.6; }
-.btns { display: flex; gap: 10px; justify-content: center; margin: 32px 0 14px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 99px; font-weight: 700; text-decoration: none; font-size: 15px; transition: transform .2s var(--ease), background .2s, box-shadow .2s; }
+.btns { display: flex; gap: 10px; justify-content: center; margin: 32px 0 14px; flex-wrap: wrap; align-items: stretch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 24px; border-radius: 99px; font-weight: 700; text-decoration: none; font-size: 15px; transition: transform .2s var(--ease), background .2s, box-shadow .2s, border-color .2s; }
 .btn:active { transform: scale(.97); }
 .btn.main { background: #fff; color: #0b0c1a; }
 .btn.main:hover { box-shadow: 0 0 40px -6px #ffffff66; }
-.btn.ghost { border: 1px solid #2a2e36; }
-.btn.ghost:hover { background: #12151b; }
+.btn.store { padding: 8px 22px 8px 18px; gap: 11px; }
+.ms-ico { width: 20px; height: 20px; flex: none; display: block; }
+.store-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.12; text-align: left; }
+.store-txt small { font-size: 10px; font-weight: 600; opacity: .68; letter-spacing: .01em; }
+.store-txt b { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.btn.ghost { border: 1px solid #2e3352; background: #0f112480; }
+.btn.ghost:hover { background: #171a34; border-color: #464d7a; }
+.head .sub a { color: var(--blue); text-underline-offset: 3px; }
 .meta { font-size: 13px; color: var(--dim); }
 .live { display: inline-flex; align-items: center; gap: 6px; color: var(--text, #fff); font-weight: 600; font-variant-numeric: tabular-nums; }
 .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgb(60 207 110 / .55); animation: beat 2s ease-out infinite; }
@@ -542,6 +548,7 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- Icons from Phosphor Icons (MIT). -->
   <symbol id="i-win" viewBox="0 0 256 256"><path d="M208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm-8,70.41-64-11.63V152h64ZM96,136H32a8,8,0,0,0-8,8v40a8,8,0,0,0,6.57,7.87l64,11.64a8.54,8.54,0,0,0,1.43.13,8,8,0,0,0,8-8V144A8,8,0,0,0,96,136Zm-8,50.05-48-8.73V152H88ZM213.13,33.86a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86ZM200,104H136V61.22l64-11.63ZM101.13,54.22a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM88,104H40V78.68L88,70Z"/></symbol>
+  <symbol id="i-ms" viewBox="0 0 21 21"><rect x="1" y="1" width="9" height="9" fill="#f25022"/><rect x="11" y="1" width="9" height="9" fill="#7fba00"/><rect x="1" y="11" width="9" height="9" fill="#00a4ef"/><rect x="11" y="11" width="9" height="9" fill="#ffb900"/></symbol>
   <symbol id="i-git" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
   <symbol id="p-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
   <symbol id="p-pause" viewBox="0 0 256 256"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></symbol>
@@ -585,7 +592,7 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
     <a class="lk" href="#pasang" data-en="Install">Pasang</a>
   </nav>
   <div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  <a class="out" data-download href="https://github.com/rifqihilal/drop/releases/download/v0.3.3/Drop-0.3.3.0-Setup.exe">Download</a>
+  <a class="out" data-download href="https://github.com/rifqihilal/drop/releases/download/v0.4.0/Drop-0.4.0.0-Setup.exe">Download</a>
 </header>
 
 <main>
@@ -599,14 +606,14 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
   </div>
   <section class="hero" data-notch="hero">
     <div class="wrap">
-      <span class="tag" data-en="&lt;i&gt;&lt;/i&gt;New in 0.3.3: Antigravity in the notch"><i></i>Baru di 0.3.3: Antigravity di notch</span>
+      <span class="tag" data-en="&lt;i&gt;&lt;/i&gt;New in 0.4.0: share files with your phone"><i></i>Baru di 0.4.0: kirim file ke HP lewat QR</span>
       <h1 data-en="The top of your screen,&lt;br&gt;now alive.">Tepi atas layarmu,<br>kini hidup.</h1>
       <p class="lead" data-en="Drop is a light notch for Windows. AI agent progress, WhatsApp messages, music and prayer times sit at the top edge of your screen. It grows when there is something to see, then shrinks back.">Drop adalah notch ringan untuk Windows. Progres AI agent, pesan WhatsApp, musik, dan jadwal sholat duduk di tepi atas layar. Melebar saat perlu, lalu mengecil lagi.</p>
       <div class="btns">
-        <a class="btn main" data-download href="https://github.com/rifqihilal/drop/releases/download/v0.3.3/Drop-0.3.3.0-Setup.exe" data-en="&lt;svg class=&quot;icon&quot;&gt;&lt;use href=&quot;#i-win&quot;/&gt;&lt;/svg&gt;Download for Windows"><svg class="icon"><use href="#i-win"/></svg>Download untuk Windows</a>
-        <a class="btn ghost" href="#kartu" data-en="See features">Lihat fitur</a>
+        <a class="btn main store" href="https://apps.microsoft.com/detail/9PP4GNND8BX3" target="_blank" rel="noopener" data-en="&lt;svg class=&quot;ms-ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-ms&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;store-txt&quot;&gt;&lt;small&gt;Get it from&lt;/small&gt;&lt;b&gt;Microsoft Store&lt;/b&gt;&lt;/span&gt;"><svg class="ms-ico" aria-hidden="true"><use href="#i-ms"/></svg><span class="store-txt"><small>Dapatkan dari</small><b>Microsoft Store</b></span></a>
+        <a class="btn ghost" data-download href="https://github.com/rifqihilal/drop/releases/download/v0.4.0/Drop-0.4.0.0-Setup.exe" data-en="&lt;svg class=&quot;icon&quot;&gt;&lt;use href=&quot;#p-download-simple&quot;/&gt;&lt;/svg&gt;GitHub installer"><svg class="icon"><use href="#p-download-simple"/></svg>Installer GitHub</a>
       </div>
-      <p class="meta" data-meta>Versi 0.3.3 · 2,7 MB · Windows 10 dan 11 · Gratis</p>
+      <p class="meta" data-meta>Versi 0.4.0 · 2,7 MB · Windows 10 dan 11 · Gratis</p>
       <div class="chips" id="chips" aria-label="Isi notch" data-en-label="Notch content"></div>
       <p class="hint" data-en="The notch at the top of this page is live. Pick one to see it.">Notch di atas halaman ini hidup. Pilih untuk melihat isinya.</p>
     </div>
@@ -848,10 +855,11 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
       <div class="head rise">
         <p class="eyebrow" data-en="Install">Pasang</p>
         <h2 data-en="Installed in a minute.">Pasang dalam semenit.</h2>
+        <p class="sub" data-en="Get the signed build from the &lt;a href=&quot;https://apps.microsoft.com/detail/9PP4GNND8BX3&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Microsoft Store&lt;/a&gt; (no SmartScreen), or use the GitHub installer below:">Pasang versi bertanda tangan lewat <a href="https://apps.microsoft.com/detail/9PP4GNND8BX3" target="_blank" rel="noopener">Microsoft Store</a> (tanpa SmartScreen), atau pakai installer GitHub di bawah:</p>
       </div>
       <div class="install">
         <div class="step rise"><h3 data-en="Download the installer">Download installer</h3><p data-en="For Windows 10 and 11, 2.7 MB. It installs over an older version and keeps your settings.">Untuk Windows 10 dan 11, ukurannya 2,7 MB. Versi lama langsung ditimpa; pengaturan tetap tersimpan.</p></div>
-        <div class="step rise"><h3 data-en="Get past SmartScreen">Lewati SmartScreen</h3><p data-en="The installer isn&#x27;t signed yet, so Windows shows &quot;Windows protected your PC&quot;. Click &lt;code&gt;More info&lt;/code&gt;, then &lt;code&gt;Run anyway&lt;/code&gt;.">Installer belum ditandatangani, jadi Windows menampilkan "Windows protected your PC". Klik <code>More info</code>, lalu <code>Run anyway</code>.</p></div>
+        <div class="step rise"><h3 data-en="Get past SmartScreen">Lewati SmartScreen</h3><p data-en="The GitHub installer isn&#x27;t signed, so Windows shows &quot;Windows protected your PC&quot;. Click &lt;code&gt;More info&lt;/code&gt;, then &lt;code&gt;Run anyway&lt;/code&gt;.">Installer GitHub belum ditandatangani, jadi Windows menampilkan "Windows protected your PC". Klik <code>More info</code>, lalu <code>Run anyway</code>.</p></div>
         <div class="step rise"><h3 data-en="Done">Selesai</h3><p data-en="Drop starts with Windows. Right-click the notch to open Settings.">Drop jalan sendiri setiap Windows menyala. Klik kanan notch untuk membuka Settings.</p></div>
       </div>
       <div class="final rise">
@@ -865,7 +873,8 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
         <h2 data-en="Give your Windows a notch.">Beri Windows-mu notch.</h2>
         <p class="sub" style="margin:0 auto" data-en="Free, no account, no ads.">Gratis, tanpa akun, tanpa iklan.</p>
         <div class="btns" style="margin-bottom:0">
-          <a class="btn main" data-download href="https://github.com/rifqihilal/drop/releases/download/v0.3.3/Drop-0.3.3.0-Setup.exe" data-en="&lt;svg class=&quot;icon&quot;&gt;&lt;use href=&quot;#i-win&quot;/&gt;&lt;/svg&gt;Download for Windows"><svg class="icon"><use href="#i-win"/></svg>Download untuk Windows</a>
+          <a class="btn main store" href="https://apps.microsoft.com/detail/9PP4GNND8BX3" target="_blank" rel="noopener" data-en="&lt;svg class=&quot;ms-ico&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#i-ms&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;store-txt&quot;&gt;&lt;small&gt;Get it from&lt;/small&gt;&lt;b&gt;Microsoft Store&lt;/b&gt;&lt;/span&gt;"><svg class="ms-ico" aria-hidden="true"><use href="#i-ms"/></svg><span class="store-txt"><small>Dapatkan dari</small><b>Microsoft Store</b></span></a>
+          <a class="btn ghost" data-download href="https://github.com/rifqihilal/drop/releases/download/v0.4.0/Drop-0.4.0.0-Setup.exe" data-en="&lt;svg class=&quot;icon&quot;&gt;&lt;use href=&quot;#p-download-simple&quot;/&gt;&lt;/svg&gt;GitHub installer"><svg class="icon"><use href="#p-download-simple"/></svg>Installer GitHub</a>
         </div>
       </div>
     </div>
@@ -879,6 +888,7 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -
       <p data-en="Made by Hilal. Free to use.">Dibuat oleh Hilal. Gratis dipakai.</p>
     </div>
     <nav aria-label="Tautan" data-en-label="Links">
+      <a href="https://apps.microsoft.com/detail/9PP4GNND8BX3" target="_blank" rel="noopener">Microsoft Store</a>
       <a href="https://github.com/rifqihilal/drop/blob/main/LICENSE" data-en="License">Lisensi</a>
       <a href="https://github.com/rifqihilal/drop/blob/main/NOTICE">NOTICE</a>
       <a href="https://github.com/rifqihilal/drop/releases" data-en="All releases">Semua rilis</a>
@@ -1058,7 +1068,7 @@ let shown = 0;
 let climb = 0;
 function writeRelease() {
   const locale = tr('id-ID', 'en-US');
-  const r = release || { version: '0.3.3', mb: 2.7, total: 0 };
+  const r = release || { version: '0.4.0', mb: 2.7, total: 0 };
   const meta = document.querySelector('[data-meta]');
   const parts = [tr(`Versi ${r.version}`, `Version ${r.version}`), `${r.mb.toLocaleString(locale, { maximumFractionDigits: 1 })} MB`, tr('Windows 10 dan 11', 'Windows 10 and 11')];
   meta.textContent = parts.join(' · ') + ' · ';
@@ -1133,7 +1143,7 @@ watchReleases();
   const buddy = document.querySelector('.buddy');
   if (!buddy || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const eyes = buddy.querySelector('.eyes');
-  const button = buddy.closest('.final').querySelector('.btn.main');
+  const button = buddy.closest('.final').querySelector('.btns');
   const look = (x, y) => {
     const box = buddy.getBoundingClientRect();
     const dx = x - (box.left + box.width / 2);
